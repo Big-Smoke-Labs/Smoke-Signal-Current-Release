@@ -1,8 +1,8 @@
 # Smoke Signal: current firmware release
 
 This repository holds the **latest firmware for Smoke Signal**, the in-vehicle wardriving and blue-team unit
-from [Big Smoke Labs](https://bigsmokelabs.com). Each version is published as a
-[GitHub Release](../../releases); the newest one is always at [releases/latest](../../releases/latest).
+from [Big Smoke Labs](https://bigsmokelabs.com). Each version's files are in its own folder under
+[`releases/`](releases), and [`latest.json`](latest.json) always describes the newest one.
 
 Smoke Signal units running **1.8.10.3 or later** update themselves from here.
 
@@ -24,7 +24,7 @@ If a new version doesn't start properly, the unit rolls back to the previous one
 
 ### From the setup page
 
-Open the setup page, go to the **Firmware** tab and upload `smoke_signal.bin` from the latest release.
+Open the setup page, go to the **Firmware** tab and upload `smoke_signal.bin` from the newest folder in `releases/`.
 
 ### Over USB (first install, or recovery)
 
@@ -35,11 +35,13 @@ Use the [web flasher](https://bigsmokelabs.com/flash) or esptool at 115200 baud.
 | `smoke-signal-p4rev3-update-<version>-at-0x17000.bin` | `0x17000` | Normal update. Keeps settings and keys. |
 | `smoke-signal-p4rev3-full-<version>.bin` | `0x0` | Full install. **Erases settings and keys.** |
 
-## Files in each release
+## Files
+
+In `releases/<version>/`, plus `latest.json` at the top:
 
 | File | What it is |
 |---|---|
-| `latest.json` | Version, file sizes and SHA-256 checksums. The unit reads this to decide whether to update. |
+| `latest.json` (top folder) | Newest version, file sizes and SHA-256 checksums. The unit reads this to decide whether to update. |
 | `smoke_signal.bin` | Main firmware, for updates from the unit or the setup page. |
 | `network_adapter.bin` | Wi-Fi chip (ESP32-C5) firmware. |
 | `smoke-signal-p4rev3-update-<version>-at-0x17000.bin` | USB update image. |
